@@ -42,7 +42,13 @@ NvAPI_Status ReflexHooks::hkNvAPI_D3D_SetSleepMode(IUnknown* pDev, NV_SET_SLEEP_
 
     if (State::Instance().activeFgOutput == FGOutput::XeFG)
         return nvapi_calls::NvAPI_D3D_SetSleepMode(pDev, pSetSleepModeParams);
-
+    if (State::Instance().isRunningOnLinux &&
+        State::Instance().activeFgOutput == FGOutput::FSRFG)
+    {
+        _lastSleepDev = pDev;
+        return NVAPI_OK;
+    }
+   _lastSleepDev = pDev;
     return o_NvAPI_D3D_SetSleepMode(pDev, pSetSleepModeParams);
 }
 
